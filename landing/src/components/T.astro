@@ -1,0 +1,15 @@
+---
+export interface Props {
+	zh: string;
+	en: string;
+	class?: string;
+}
+
+const { zh, en, class: className } = Astro.props;
+---
+
+<span class={className}>
+	<span class="lang-zh">{zh}</span>
+	<span class="lang-en">{en}</span>
+</span>
+

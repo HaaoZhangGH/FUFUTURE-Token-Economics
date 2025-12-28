@@ -1,0 +1,41 @@
+---
+import T from './T.astro';
+
+export interface Props {
+	id: string;
+	kickerZh?: string;
+	kickerEn?: string;
+	titleZh: string;
+	titleEn: string;
+	leadZh?: string;
+	leadEn?: string;
+}
+
+const { id, kickerZh, kickerEn, titleZh, titleEn, leadZh, leadEn } = Astro.props;
+---
+
+<section id={id} data-spy-section class="scroll-mt-28 py-20 sm:py-24">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<header class="max-w-3xl">
+			{(kickerZh || kickerEn) && (
+				<div class="section-kicker">
+					<T zh={kickerZh ?? ''} en={kickerEn ?? ''} />
+				</div>
+			)}
+			<h2 class="section-title mt-3">
+				<T zh={titleZh} en={titleEn} />
+			</h2>
+			{(leadZh || leadEn) && (
+				<p class="prose-muted mt-4 text-base leading-relaxed sm:text-lg">
+					<T zh={leadZh ?? ''} en={leadEn ?? ''} />
+				</p>
+			)}
+		</header>
+
+		{Astro.slots.has('default') && (
+			<div class="mt-10">
+				<slot />
+			</div>
+		)}
+	</div>
+</section>

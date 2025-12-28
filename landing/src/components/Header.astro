@@ -1,0 +1,71 @@
+---
+import T from './T.astro';
+
+const nav = [
+	{ id: 'structure', zh: '结构', en: 'Structure' },
+	{ id: 'revenue', zh: '营收', en: 'Revenue' },
+	{ id: 'allocation', zh: '分配', en: 'Allocation' },
+	{ id: 'fundraising', zh: '融资', en: 'Fundraising' },
+	{ id: 'analysis', zh: '解析', en: 'Interpretation' },
+];
+---
+
+<header
+	data-site-header
+	data-compact="false"
+	class="site-header fixed left-0 right-0 top-0 z-50"
+>
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div data-nav-shell>
+			<div data-header-row class="flex items-center justify-between gap-4 py-3">
+				<a href="#overview" class="flex items-center gap-3">
+					<img src="/images/logo.svg" alt="FUFUTURE" class="h-8 w-auto dark:hidden" loading="eager" />
+					<img src="/images/logo_dark.svg" alt="FUFUTURE" class="hidden h-8 w-auto dark:block" loading="eager" />
+				</a>
+
+				<nav class="hidden items-center gap-5 md:flex">
+					{
+						nav.map((item) => (
+							<a
+							href={`#${item.id}`}
+							data-spy-link
+							data-active="false"
+							class="text-sm font-medium text-[rgb(var(--text)/0.70)] transition hover:text-[rgb(var(--text))] data-[active=true]:text-[rgb(var(--text))] data-[active=true]:after:scale-x-100 relative after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-[rgb(var(--text))] dark:after:bg-[rgba(198,254,97,0.9)] after:transition"
+						>
+							<T zh={item.zh} en={item.en} />
+						</a>
+					))
+					}
+				</nav>
+
+				<div class="flex items-center gap-2">
+					<button type="button" data-action="toggle-lang" class="pill hover:bg-[rgb(var(--grid)/0.06)]">
+						<span class="sr-only">Toggle language</span>
+						<span data-lang-state data-label-zh="EN" data-label-en="中文">EN</span>
+					</button>
+					<button type="button" data-action="toggle-theme" class="pill hover:bg-[rgb(var(--grid)/0.06)]">
+						<span class="sr-only">Toggle theme</span>
+						<span data-theme-state data-label-light="Dark" data-label-dark="Light">Dark</span>
+					</button>
+				</div>
+			</div>
+
+			<nav class="md:hidden">
+				<div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+					{
+						nav.map((item) => (
+							<a
+								href={`#${item.id}`}
+								data-spy-link
+								data-active="false"
+								class="pill shrink-0 text-[rgb(var(--text)/0.70)] transition hover:text-[rgb(var(--text))] data-[active=true]:border-[rgba(198,254,97,0.7)] data-[active=true]:bg-[rgba(198,254,97,0.18)] data-[active=true]:text-[rgb(var(--text))]"
+							>
+								<T zh={item.zh} en={item.en} />
+							</a>
+						))
+					}
+				</div>
+			</nav>
+		</div>
+	</div>
+</header>

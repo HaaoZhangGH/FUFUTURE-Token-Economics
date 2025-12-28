@@ -1,0 +1,92 @@
+---
+import SectionShell from '../components/SectionShell.astro';
+import T from '../components/T.astro';
+---
+
+<SectionShell
+	id="fundraising"
+	kickerZh="营收分配和具体应用"
+	kickerEn="Allocation & Use"
+	titleZh="Tradestone：融资与股权代币"
+	titleEn="Tradestone: Fundraising & Equity Token"
+	leadZh="发行 1 亿枚股权代币；首轮估值 4000 万美金出让 10% 融资 400 万美金；再轮估值 1 亿美金出让 20% 融资 2000 万美金（进行中）；股权代币解锁机制仅限 VC 可见。"
+	leadEn="Issues 100M equity tokens; Round 1: $40M valuation, 10% sold, $4M raised; Round 2: $100M valuation, 20% sold, $20M raised (ongoing); unlocking is VC-only visibility."
+>
+	<div class="card p-5 sm:p-6">
+			<div class="grid gap-4 sm:grid-cols-2">
+				<div>
+					<div class="kpi-label text-base font-semibold normal-case sm:text-lg">
+						<T zh="发行规模" en="Supply" />
+					</div>
+					<div class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">1 亿枚</div>
+					<div class="prose-muted mt-1 text-sm">
+						<T zh="股权代币" en="Equity token" />
+					</div>
+				</div>
+				<div>
+					<div class="kpi-label text-base font-semibold normal-case sm:text-lg">
+						<T zh="用途" en="Use" />
+					</div>
+					<div class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+						<T zh="20% 手续费 → 100% 回购销毁" en="20% fees → 100% buyback & burn" />
+					</div>
+					<div class="prose-muted mt-1 text-sm">
+						<T zh="回购销毁股权代币" en="Buyback/burn equity tokens" />
+					</div>
+				</div>
+
+				<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.03)] p-4">
+					<div class="kpi-label">
+						<T zh="首轮融资" en="Round 1" />
+					</div>
+					<div class="mt-2 text-sm leading-relaxed">
+						<div>
+							<T zh="估值：4000 万美金" en="Valuation: $40M" />
+						</div>
+						<div>
+							<T zh="出让：10%" en="Sold: 10%" />
+						</div>
+						<div>
+							<T zh="融资：400 万美金" en="Raised: $4M" />
+						</div>
+					</div>
+				</div>
+
+				<div class="rounded-2xl border border-[rgba(198,254,97,0.35)] bg-[rgba(198,254,97,0.10)] p-4">
+					<div class="flex items-center justify-between gap-3">
+						<div class="kpi-label">
+							<T zh="再轮融资" en="Round 2" />
+						</div>
+						<span class="pill border-[rgba(198,254,97,0.6)] bg-[rgba(255,255,255,0.0)] font-semibold text-[rgb(var(--text))]">
+							<T zh="进行中" en="Ongoing" />
+						</span>
+					</div>
+					<div class="mt-2 text-sm leading-relaxed">
+						<div>
+							<T zh="估值：1 亿美金" en="Valuation: $100M" />
+						</div>
+						<div>
+							<T zh="出让：20%" en="Sold: 20%" />
+						</div>
+						<div>
+							<T zh="融资：2000 万美金" en="Raised: $20M" />
+						</div>
+					</div>
+				</div>
+			</div>
+
+				<div class="mt-5 rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.03)] p-4">
+					<div class="flex items-start justify-between gap-4">
+						<div>
+							<div class="text-sm font-semibold tracking-tight">
+								<T zh="解锁机制" en="Unlocking" />
+							</div>
+							<p class="prose-muted mt-2 text-sm leading-relaxed">
+								<span class="lang-zh">股权代币解锁机制仅限 VC 可见。</span>
+								<span class="lang-en">Unlocking details are visible to VC only.</span>
+							</p>
+						</div>
+					</div>
+				</div>
+	</div>
+</SectionShell>

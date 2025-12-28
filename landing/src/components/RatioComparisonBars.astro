@@ -1,0 +1,74 @@
+---
+import T from './T.astro';
+
+const max = 50;
+const segments = Array.from({ length: max }, (_, i) => i);
+
+const rows = [
+	{
+		ratio: '1:4',
+		titleZh: '手续费分配（比值）',
+		titleEn: 'Fee allocation (ratio)',
+		detailZh: '20% vs 80%（1:4）',
+		detailEn: '20% vs 80% (1:4)',
+		tradestone: 1,
+		fufuture: 4,
+	},
+	{
+		ratio: '1:50',
+		titleZh: '对标代币（比值）',
+		titleEn: 'Token benchmark (ratio)',
+		detailZh: '1 亿 vs 50 亿（1:50）',
+		detailEn: '100M vs 5B (1:50)',
+		tradestone: 1,
+		fufuture: 50,
+	},
+];
+
+const segmentOff = 'bg-[rgb(var(--grid)/0.08)] dark:bg-[rgb(var(--grid)/0.10)]';
+const segmentTrade = 'bg-[rgb(var(--muted)/0.55)] dark:bg-[rgb(var(--muted)/0.45)]';
+const segmentFu = 'bg-[rgba(198,254,97,0.90)]';
+---
+
+<div class="space-y-4">
+	{
+		rows.map((row) => (
+			<div class="group rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.02)] p-4 transition hover:border-[rgba(198,254,97,0.35)] hover:bg-[rgba(198,254,97,0.05)]">
+				<div class="flex items-center justify-between gap-3">
+					<div class="text-base font-semibold tracking-tight sm:text-lg">
+						<T zh={row.titleZh} en={row.titleEn} />
+					</div>
+					<span class="inline-flex items-center rounded-full border border-[rgba(198,254,97,0.55)] bg-[rgba(198,254,97,0.18)] px-4 py-2 text-xl font-extrabold tracking-tight text-[rgb(var(--text))] sm:text-2xl">
+						{row.ratio}
+					</span>
+				</div>
+
+				<div class="mt-4 space-y-3">
+					<div class="flex items-center gap-3">
+						<div class="w-[100px] text-xs font-semibold text-[rgb(var(--muted)/0.95)]">Tradestone</div>
+						<div class="flex-1">
+							<div class="grid grid-cols-[repeat(50,minmax(0,1fr))] gap-[2px]">
+								{segments.map((i) => (
+									<div class={`h-2 rounded-full ${i < row.tradestone ? segmentTrade : segmentOff}`} />
+								))}
+							</div>
+						</div>
+						<div class="w-12 text-right text-sm font-extrabold text-[rgb(var(--text))]">×{row.tradestone}</div>
+					</div>
+
+					<div class="flex items-center gap-3">
+						<div class="w-[100px] text-xs font-semibold text-[rgb(var(--muted)/0.95)]">Fufuture</div>
+						<div class="flex-1">
+							<div class="grid grid-cols-[repeat(50,minmax(0,1fr))] gap-[2px]">
+								{segments.map((i) => (
+									<div class={`h-2 rounded-full ${i < row.fufuture ? segmentFu : segmentOff}`} />
+								))}
+							</div>
+						</div>
+						<div class="w-12 text-right text-sm font-extrabold text-[rgb(var(--text))]">×{row.fufuture}</div>
+					</div>
+				</div>
+			</div>
+		))
+	}
+</div>

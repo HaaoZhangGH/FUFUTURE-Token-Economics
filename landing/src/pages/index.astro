@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../sections/Hero.astro';
+import Structure from '../sections/Structure.astro';
+import Revenue from '../sections/Revenue.astro';
+import Allocation from '../sections/Allocation.astro';
+import Fundraising from '../sections/Fundraising.astro';
+import Analysis from '../sections/Analysis.astro';
+import Footer from '../sections/Footer.astro';
+---
+
+<BaseLayout
+	title="FUFUTURE 经济模型｜投资人展示"
+	description="FUFUTURE token economics: dual-entity structure, fee-only revenue, 20/80 allocation, and buyback/burn mechanisms."
+>
+	<Header />
+	<div class="pt-[var(--header-h)]">
+		<main>
+			<Hero />
+			<Structure />
+			<Revenue />
+			<Allocation />
+			<Fundraising />
+			<Analysis />
+			<Footer />
+		</main>
+	</div>
+</BaseLayout>

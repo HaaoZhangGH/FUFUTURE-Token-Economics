@@ -1,0 +1,162 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		{description ? <meta name="description" content={description} /> : null}
+		<link rel="icon" type="image/svg+xml" href="/images/logo_solo.svg" />
+	</head>
+	<body>
+		<slot />
+
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				const themeKey = 'fufuture-theme';
+				const langKey = 'fufuture-lang';
+
+				const storage = {
+					getItem: (key) => {
+						try {
+							return localStorage.getItem(key);
+						} catch {
+							return null;
+						}
+					},
+					setItem: (key, value) => {
+						try {
+							localStorage.setItem(key, value);
+						} catch {
+							// Ignore (e.g. file:// opaque origin)
+						}
+					},
+				};
+
+				const getStoredTheme = () => {
+					const stored = storage.getItem(themeKey);
+					return stored === 'dark' || stored === 'light' ? stored : 'light';
+				};
+
+				const applyTheme = (theme) => {
+					root.classList.toggle('dark', theme === 'dark');
+					root.dataset.theme = theme;
+					storage.setItem(themeKey, theme);
+					window.dispatchEvent(new CustomEvent('fufuture:themechange', { detail: { theme } }));
+					document.querySelectorAll('[data-theme-state]').forEach((el) => {
+						el.textContent = theme === 'dark' ? el.getAttribute('data-label-dark') : el.getAttribute('data-label-light');
+					});
+				};
+
+				const getStoredLang = () => {
+					const stored = storage.getItem(langKey);
+					return stored === 'en' ? 'en' : 'zh';
+				};
+
+				const applyLang = (lang) => {
+					root.dataset.lang = lang;
+					root.lang = lang === 'en' ? 'en' : 'zh-CN';
+					storage.setItem(langKey, lang);
+					window.dispatchEvent(new CustomEvent('fufuture:langchange', { detail: { lang } }));
+					document.querySelectorAll('[data-lang-state]').forEach((el) => {
+						el.textContent = lang === 'en' ? el.getAttribute('data-label-en') : el.getAttribute('data-label-zh');
+					});
+				};
+
+				applyTheme(getStoredTheme());
+				applyLang(getStoredLang());
+
+				const headerEl = document.querySelector('[data-site-header]');
+				const updateHeaderHeight = () => {
+					if (!headerEl) return;
+					root.style.setProperty('--header-h', `${headerEl.offsetHeight}px`);
+				};
+
+				const updateHeaderCompact = () => {
+					if (!headerEl) return;
+					const shouldCompact = window.scrollY > 40;
+					if (headerEl.dataset.compact === (shouldCompact ? 'true' : 'false')) return;
+					headerEl.dataset.compact = shouldCompact ? 'true' : 'false';
+				};
+
+				updateHeaderHeight();
+				updateHeaderCompact();
+
+				if (headerEl && 'ResizeObserver' in window) {
+					const ro = new ResizeObserver(updateHeaderHeight);
+					ro.observe(headerEl);
+				} else {
+					window.addEventListener('resize', updateHeaderHeight, { passive: true });
+				}
+
+				let ticking = false;
+				window.addEventListener(
+					'scroll',
+					() => {
+						if (ticking) return;
+						ticking = true;
+						requestAnimationFrame(() => {
+							updateHeaderCompact();
+							ticking = false;
+						});
+					},
+					{ passive: true },
+				);
+
+				document.addEventListener('click', (event) => {
+					const actionEl = event.target?.closest?.('[data-action]');
+					if (!actionEl) return;
+					const action = actionEl.getAttribute('data-action');
+
+					if (action === 'toggle-theme') {
+						applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+					}
+
+					if (action === 'toggle-lang') {
+						applyLang(root.dataset.lang === 'en' ? 'zh' : 'en');
+					}
+				});
+
+				const navLinks = [...document.querySelectorAll('[data-spy-link]')];
+				const sections = [...document.querySelectorAll('[data-spy-section]')];
+				const overviewEl = document.getElementById('overview');
+
+				const setActive = (id) => {
+					navLinks.forEach((link) => {
+						const isActive = link.getAttribute('href') === `#${id}`;
+						link.dataset.active = isActive ? 'true' : 'false';
+						link.setAttribute('aria-current', isActive ? 'true' : 'false');
+					});
+				};
+
+				let lastActive = '';
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							const id = entry.target?.id;
+							if (!id || id === lastActive) continue;
+							lastActive = id;
+							setActive(id);
+						}
+					},
+					{ rootMargin: '-45% 0px -50% 0px', threshold: [0.01, 0.2, 0.6] },
+				);
+
+				sections.forEach((section) => observer.observe(section));
+			})();
+		</script>
+	</body>
+</html>

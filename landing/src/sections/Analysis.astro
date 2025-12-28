@@ -1,0 +1,219 @@
+---
+import SectionShell from '../components/SectionShell.astro';
+import RatioComparisonBars from '../components/RatioComparisonBars.astro';
+import T from '../components/T.astro';
+---
+
+<SectionShell
+	id="analysis"
+	kickerZh="解析"
+	kickerEn="Interpretation"
+	titleZh="两条杠杆 + 情景测算 + DAO 设想"
+	titleEn="Ratios + Scenarios + DAO"
+	leadZh="手续费分配比例是 1:4；对标代币比例是 1:50。并给出 10 亿/天 与 100 亿/天 两组测算。"
+	leadEn="Shows the 1:4 split and 1:50 benchmark, plus two scenarios ($1B/day and $10B/day)."
+>
+	<div class="space-y-12">
+		<div>
+			<div class="flex flex-col items-start">
+				<span class="step-num" data-num="1">1</span>
+				<div class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+					<T zh="两条杠杆：分配 1:4，对标 1:50" en="Two levers: 1:4 split, 1:50 benchmark" />
+				</div>
+			</div>
+			<div class="mt-4">
+				<RatioComparisonBars />
+			</div>
+		</div>
+
+		<div>
+			<div class="flex flex-col items-start">
+				<span class="step-num" data-num="2">2</span>
+				<div class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+					<T zh="情景测算：10 亿/天 与 100 亿/天" en="Scenarios: $1B/day and $10B/day" />
+				</div>
+			</div>
+
+			<div class="mt-4 grid gap-6 lg:grid-cols-2">
+				<div class="card p-5 sm:p-6 transition hover:-translate-y-0.5 hover:shadow-soft">
+					<div class="flex items-start justify-between gap-4">
+						<div>
+							<div class="text-xl font-semibold tracking-tight sm:text-2xl">
+								<T zh="情景 A" en="Scenario A" />
+							</div>
+							<div class="prose-muted mt-1 text-sm">
+								<T zh="交易量 10 亿美金 / 天" en="Volume $1B / day" />
+							</div>
+						</div>
+						<span class="percent-badge"><T zh="10 亿/天" en="$1B/day" /></span>
+					</div>
+
+					<div class="mt-5 grid gap-3 sm:grid-cols-2">
+						<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.03)] p-4">
+							<div class="kpi-label">
+								<T zh="手续费营收/天" en="Fees / day" />
+							</div>
+							<div class="mt-2 text-2xl font-semibold tracking-tight"><T zh="50 万美金" en="$0.5M" /></div>
+						</div>
+						<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.03)] p-4">
+							<div class="kpi-label">
+								<T zh="反佣" en="Rebate" />
+							</div>
+							<div class="mt-2 text-2xl font-semibold tracking-tight">60%</div>
+						</div>
+					</div>
+
+					<div class="mt-6 grid gap-4">
+						<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.02)] p-4 transition hover:border-[rgba(198,254,97,0.35)]">
+							<div class="flex items-center justify-between gap-3">
+								<div class="text-base font-semibold tracking-tight">Tradestone</div>
+								<span class="pill">20%</span>
+							</div>
+							<div class="prose-muted mt-3 grid gap-2 text-sm">
+								<div class="flex justify-between gap-4">
+									<span><T zh="营收/天" en="Revenue/day" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="10 万美金" en="$0.1M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="月营收" en="Monthly revenue" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="300 万美金" en="$3M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="人工成本" en="Staff cost" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="4 万美金" en="$0.04M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="剩余对标 1 亿枚" en="Net vs 100M tokens" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="294 万美金" en="$2.94M" /></span>
+								</div>
+							</div>
+						</div>
+
+						<div class="rounded-2xl border border-[rgba(198,254,97,0.25)] bg-[rgba(198,254,97,0.08)] p-4 transition hover:border-[rgba(198,254,97,0.45)]">
+							<div class="flex items-center justify-between gap-3">
+								<div class="text-base font-semibold tracking-tight">
+									<T zh="按 100% 的结构（交易所整体）" en="100% structure (full exchange)" />
+								</div>
+								<span class="pill">100%</span>
+							</div>
+							<div class="prose-muted mt-3 grid gap-2 text-sm">
+								<div class="flex justify-between gap-4">
+									<span><T zh="月营收" en="Monthly revenue" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="1500 万美金" en="$15M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="人工成本（100人）" en="Staff cost (100 ppl)" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="34 万美金" en="$0.34M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="手续费反佣（60%）" en="Rebate (60%)" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="900 万美金" en="$9M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="剩余对标 5 亿枚" en="Net vs 500M tokens" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="566 万美金" en="$5.66M" /></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card p-5 sm:p-6 transition hover:-translate-y-0.5 hover:shadow-soft">
+					<div class="flex items-start justify-between gap-4">
+						<div>
+							<div class="text-xl font-semibold tracking-tight sm:text-2xl">
+								<T zh="情景 B" en="Scenario B" />
+							</div>
+							<div class="prose-muted mt-1 text-sm">
+								<T zh="交易量 100 亿美金 / 天" en="Volume $10B / day" />
+							</div>
+						</div>
+						<span class="percent-badge"><T zh="100 亿/天" en="$10B/day" /></span>
+					</div>
+
+					<div class="mt-5 grid gap-3 sm:grid-cols-2">
+						<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.03)] p-4">
+							<div class="kpi-label">
+								<T zh="手续费营收/天" en="Fees / day" />
+							</div>
+							<div class="mt-2 text-2xl font-semibold tracking-tight"><T zh="500 万美金" en="$5M" /></div>
+						</div>
+						<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.03)] p-4">
+							<div class="kpi-label">
+								<T zh="反佣" en="Rebate" />
+							</div>
+							<div class="mt-2 text-2xl font-semibold tracking-tight">60%</div>
+						</div>
+					</div>
+
+					<div class="mt-6 grid gap-4">
+						<div class="rounded-2xl border border-[rgb(var(--grid)/0.14)] bg-[rgb(var(--grid)/0.02)] p-4 transition hover:border-[rgba(198,254,97,0.35)]">
+							<div class="flex items-center justify-between gap-3">
+								<div class="text-base font-semibold tracking-tight">Tradestone</div>
+								<span class="pill">20%</span>
+							</div>
+							<div class="prose-muted mt-3 grid gap-2 text-sm">
+								<div class="flex justify-between gap-4">
+									<span><T zh="营收/天" en="Revenue/day" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="100 万美金" en="$1M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="月营收" en="Monthly revenue" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="3000 万美金" en="$30M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="人工成本" en="Staff cost" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="4 万美金" en="$0.04M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="剩余对标 1 亿枚" en="Net vs 100M tokens" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="2996 万美金" en="$29.96M" /></span>
+								</div>
+							</div>
+						</div>
+
+						<div class="rounded-2xl border border-[rgba(198,254,97,0.25)] bg-[rgba(198,254,97,0.08)] p-4 transition hover:border-[rgba(198,254,97,0.45)]">
+							<div class="flex items-center justify-between gap-3">
+								<div class="text-base font-semibold tracking-tight">
+									<T zh="按 100% 的结构（交易所整体）" en="100% structure (full exchange)" />
+								</div>
+								<span class="pill">100%</span>
+							</div>
+							<div class="prose-muted mt-3 grid gap-2 text-sm">
+								<div class="flex justify-between gap-4">
+									<span><T zh="月营收" en="Monthly revenue" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="1.5 亿美金" en="$150M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="人工成本（1万人）" en="Staff cost (10k ppl)" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="3000 万美金" en="$30M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="手续费反佣（60%）" en="Rebate (60%)" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="9000 万美金" en="$90M" /></span>
+								</div>
+								<div class="flex justify-between gap-4">
+									<span><T zh="剩余对标 5 亿枚" en="Net vs 500M tokens" /></span>
+									<span class="font-semibold text-[rgb(var(--text))]"><T zh="3000 万美金" en="$30M" /></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div>
+			<div class="flex flex-col items-start">
+				<span class="step-num" data-num="3">3</span>
+				<div class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+					<T zh="DAO 设想" en="DAO" />
+				</div>
+			</div>
+			<p class="prose-muted mt-3 text-base leading-relaxed">
+				<span class="lang-zh">80% 的手续费如果以 DAO 的组织发 50 亿枚代币，则运营成本迎刃而解。</span>
+				<span class="lang-en">With 80% fees and a DAO issuing 5B tokens, operating costs become structurally manageable.</span>
+			</p>
+		</div>
+	</div>
+</SectionShell>
